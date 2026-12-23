@@ -8,6 +8,7 @@ type MagicButtonProps = {
   position?: "left" | "right";
   handleClick?: () => void;
   otherClasses?: string;
+  buttonClasses?: string;
   asChild?: boolean;
 };
 
@@ -17,13 +18,15 @@ export const MagicButton = ({
   position,
   handleClick,
   otherClasses,
+  buttonClasses,
   asChild = false,
 }: MagicButtonProps) => {
   return (
     <button
       className={cn(
         "relative inline-flex h-12 w-full overflow-hidden rounded-lg p-[1px] focus:outline-none md:w-60",
-        !asChild && "md:mt-10"
+        !asChild && "md:mt-10",
+        buttonClasses
       )}
       onClick={handleClick}
       tabIndex={asChild ? -1 : undefined}
