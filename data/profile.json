@@ -1,0 +1,22 @@
+{
+  "about": "I am Maulana Abdul Fattah, a Bachelor's student in Informatics Engineering, continuously learning and developing skills in technology, programming, and design. I have strong personal skills in teamwork, time management, creativity, and responsibility.",
+  "education": [
+    {
+      "period": "2022 – 2026",
+      "school": "Stikubank University, Semarang",
+      "major": "Informatics Engineering"
+    }
+  ],
+  "skills": [
+    { "name": "Photoshop", "src": "/photoshop.svg" },
+    { "name": "Illustrator", "src": "/illustrator.svg" },
+    { "name": "Laravel", "src": "/laravel.svg" },
+    { "name": "MySQL", "src": "/mysql.svg" },
+    { "name": "Three.js", "src": "/three.svg" },
+    { "name": "TypeScript", "src": "/ts.svg" },
+    { "name": "Next.js", "src": "/next.svg" },
+    { "name": "Blender", "src": "/blender.svg" },
+    { "name": "PHP", "src": "/php.svg" },
+    { "name": "Java", "src": "/java.svg" }
+  ]
+}

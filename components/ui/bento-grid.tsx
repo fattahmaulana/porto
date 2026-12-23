@@ -4,13 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
 
-// we'll dynamically load Lottie inside an effect to avoid any server-side evaluation
-
-import { companies } from "@/data";
 import { socialMedia } from "@/data";
 import Link from "next/link";
 import { links } from "@/config";
-import animationData from "@/data/confetti.json";
+import type { Education, Skill } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
 import { BackgroundGradientAnimation } from "./background-gradient-animation";
@@ -42,9 +39,9 @@ export const BentoGridItem = ({
   title,
   description,
   title2,
-  description2,
   img,
-  description3,
+  education = [],
+  skills = [],
   imgClassName,
   titleClassName,
   spareImg,
@@ -54,9 +51,9 @@ export const BentoGridItem = ({
   title?: string | React.ReactNode;
   description?: string | React.ReactNode;
   title2?: string | React.ReactNode;
-  description2?: string | React.ReactNode;
   img?: string;
-  description3?: string | React.ReactNode;
+  education?: readonly Education[];
+  skills?: readonly Skill[];
   imgClassName?: string;
   titleClassName?: string;
   spareImg?: string;
@@ -69,16 +66,6 @@ export const BentoGridItem = ({
       setCopied(true);
     }
   };
-
-  // lazily load Lottie component after mount
-  const [LottieComponent, setLottieComponent] = useState<any>(null);
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      import("react-lottie").then((mod) => {
-        setLottieComponent(() => mod.default);
-      });
-    }
-  }, []);
 
   useEffect(() => {
     if (!copied) return;
@@ -145,7 +132,7 @@ export const BentoGridItem = ({
             {title}
           </div>
 
-          <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base">
+          <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line">
             {description}
           </div>
 
@@ -153,30 +140,21 @@ export const BentoGridItem = ({
             {title2}
           </div>
 
-          {id === 1 ? (
-            <div className="z-10 mt-1 flex items-start gap-3 sm:gap-4 font-sans text-sm md:text-xs lg:text-base text-[#c1c2d3]">
-              <span className="font-semibold whitespace-nowrap">2022 – 2026</span>
+          {education.map(({ period, school, major }, index) => (
+            <div
+              key={index}
+              className="z-10 mt-1 flex items-start gap-3 sm:gap-4 font-sans text-sm md:text-xs lg:text-base text-[#c1c2d3]"
+            >
+              <span className="font-semibold whitespace-nowrap">{period}</span>
               <div className="flex flex-col">
-                <span className="font-semibold">Stikubank University, Semarang</span>
-                <span className="font-light text-white/70">Informatics Engineering</span>
+                <span className="font-semibold">{school}</span>
+                {major && (
+                  <span className="font-light text-white/70">{major}</span>
+                )}
               </div>
             </div>
-          ) : (
-            <>
-              {description2 && (
-                <div className="z-10 font-sans text-sm font-semibold text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line">
-                  {description2}
-                </div>
-              )}
+          ))}
 
-              {description3 && (
-                <div className="z-10 font-sans text-sm font-light text-[#c1c2d3] md:text-xs lg:text-base whitespace-pre-line ml-10">
-                  {description3}
-                </div>
-              )}
-            </>
-          )}
-          
           <div className="flex items-center gap-6 md:gap-3 mt-6">
             {id !== 4 &&
               socialMedia.map((profile) => (
@@ -199,13 +177,12 @@ export const BentoGridItem = ({
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-3">
-            {id === 4 &&
-              companies.map(({ id, img, name }) => (
-                <div key={id} className="flex justify-center">
+            {skills.map(({ src, name }) => (
+                <div key={src} className="flex justify-center">
                   <Image
                     height={29}
                     width={43}
-                    src={img}
+                    src={src}
                     alt={`${name}'s logo`}
                     style={{ filter: "brightness(0) invert(1)" }}
                     className="w-10 sm:w-12 md:w-14 object-contain"
@@ -216,25 +193,6 @@ export const BentoGridItem = ({
 
           {id === 6 && (
             <div className="group relative mt-5">
-              <button
-                tabIndex={-1}
-                className="pointer-events-none absolute -bottom-5 right-0 cursor-default"
-              >
-                {/** only render Lottie once it has been loaded on client */}
-                {LottieComponent && (
-                  <LottieComponent
-                    options={{
-                      loop: copied,
-                      autoplay: copied,
-                      animationData,
-                      rendererSettings: {
-                        preserveAspectRatio: "xMidYMid slice",
-                      },
-                    }}
-                  />
-                )}
-              </button>
-
               <MagicButton
                 title={copied ? "Email copied!" : "Copy my email"}
                 icon={<IoCopyOutline />}

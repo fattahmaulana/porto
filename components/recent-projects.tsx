@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { FaLocationArrow } from "react-icons/fa6";
 
-import { projects } from "@/data";
+import type { Project } from "@/lib/projects";
 
 import { PinContainer } from "./ui/3d-pin";
 
@@ -45,7 +45,7 @@ const ProjectCardImage = ({ img, title }: { img: string; title: string }) => {
   );
 };
 
-export const RecentProjects = () => {
+export const RecentProjects = ({ projects }: { projects: Project[] }) => {
   return (
     <section id="projects" className="w-full pt-0 pb-20">
       {/* Marquee Header "Experience & Projects" - Mepet Atas */}
